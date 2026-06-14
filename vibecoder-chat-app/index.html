@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Coder Chat - Bootcamp Local</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>Vibe Coder Bootcamp</h1>
+        <p class="subtitle">Chat local • Prompts copiables • Checklist</p>
+      </div>
+    </header>
+
+    <!-- Tab Navigation - Global control -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="chat">💬 Chat</button>
+      <button class="tab-btn" data-tab="prompts">✨ Prompts</button>
+      <button class="tab-btn" data-tab="actions">🎯 Acciones</button>
+      <button class="tab-btn" data-tab="checklist">✅ Checklist</button>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+      <!-- Sidebar - Desktop only -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h3>Categorías</h3>
+          <ul class="category-list">
+            <li><button class="category-btn active" data-category="all">Todos</button></li>
+            <li><button class="category-btn" data-category="idea">Idea</button></li>
+            <li><button class="category-btn" data-category="prototipo">Prototipo</button></li>
+            <li><button class="category-btn" data-category="mock-data">Mock Data</button></li>
+            <li><button class="category-btn" data-category="datos-reales">Datos Reales</button></li>
+            <li><button class="category-btn" data-category="deploy">Deploy</button></li>
+            <li><button class="category-btn" data-category="project-brain">Project Brain</button></li>
+            <li><button class="category-btn" data-category="tareas-ia">Tareas IA</button></li>
+            <li><button class="category-btn" data-category="agentes">Agentes</button></li>
+            <li><button class="category-btn" data-category="errores-comunes">Errores</button></li>
+            <li><button class="category-btn" data-category="revision">Revisión</button></li>
+          </ul>
+        </div>
+        <div class="sidebar-footer">
+          <p class="disclaimer">Respuestas locales basadas en la skill vibecoder-bootcamp</p>
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <div class="content-area">
+
+        <!-- Chat Tab -->
+        <section class="tab-content active" id="chat-tab">
+          <div class="chat-container">
+            <div class="messages" id="messages"></div>
+            <div class="input-area">
+              <input
+                type="text"
+                id="question-input"
+                placeholder="¿Cómo empiezo mi proyecto? ¿Qué hago después del prototipo?"
+                autocomplete="off"
+              >
+              <button id="send-btn" class="send-btn">Enviar</button>
+              <button id="clear-btn" class="clear-btn" title="Limpiar conversación">Limpiar</button>
+            </div>
+            <p class="disclaimer mobile-only">Respuestas locales basadas en la skill vibecoder-bootcamp</p>
+          </div>
+        </section>
+
+        <!-- Prompts Tab -->
+        <section class="tab-content" id="prompts-tab">
+          <div class="prompts-container">
+            <div class="prompts-header">
+              <h2>Prompts Copiables</h2>
+              <div class="filter-bar">
+                <input
+                  type="text"
+                  id="prompt-filter"
+                  placeholder="Filtrar por categoría..."
+                  list="category-list"
+                >
+              </div>
+            </div>
+            <div class="prompts-grid" id="prompts-grid"></div>
+          </div>
+        </section>
+
+        <!-- Actions Tab -->
+        <section class="tab-content" id="actions-tab">
+          <div class="actions-container">
+            <h2>Acciones Operativas</h2>
+            <p class="section-subtitle">Pasos para completar tareas clave del bootcamp</p>
+            <div class="actions-grid" id="actions-grid"></div>
+          </div>
+        </section>
+
+        <!-- Checklist Tab -->
+        <section class="tab-content" id="checklist-tab">
+          <div class="checklist-container">
+            <h2>Checklist de Revisión Bootcamp-style</h2>
+            <div class="checklist-content" id="checklist-content"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Sidebar - Prompts (Desktop only) -->
+      <aside class="right-sidebar">
+        <h3>Quick Prompts</h3>
+        <div id="quick-prompts" class="quick-prompts"></div>
+      </aside>
+
+    </div>
+
+  </div>
+
+  <script src="knowledge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

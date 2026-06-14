@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibe Coder Bootcamp"
+  short_description: "Guia practica del bootcamp Vibe Coder"
+  default_prompt: "Use $vibecoder-bootcamp para orientar una sesion practica de desarrollo con IA basada en el bootcamp."

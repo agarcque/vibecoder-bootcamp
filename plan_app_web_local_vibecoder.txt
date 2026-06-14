@@ -1,0 +1,118 @@
+Plan: App Web Local - Chat y Copiador de Prompts Vibe Coder
+
+Summary
+
+Crear una app web responsiva, local y sin API externa, basada exclusivamente en:
+
+- vibecoder-bootcamp/SKILL.md
+- vibecoder-bootcamp/references/bootcamp-knowledge.md
+
+La app funcionara como un chat de consulta del curso y como biblioteca de prompts/comandos copiables. No usara las transcripciones completas ni internet. Las respuestas se generaran localmente con busqueda por temas, fragmentos preestructurados y plantillas derivadas solo de la skill.
+
+Key Changes
+
+- Crear una carpeta nueva para la app local, por ejemplo vibecoder-chat-app/.
+- Implementar una app estatica con index.html, styles.css y app.js, sin framework ni backend.
+- Cargar el conocimiento del curso desde un archivo local estructurado, por ejemplo knowledge.js o knowledge.json, construido manualmente a partir de:
+  - flujo central de la skill,
+  - tesis del bootcamp,
+  - dia 1,
+  - dia 2,
+  - sesion de resumen y dudas,
+  - coaching pattern,
+  - checklist de revision,
+  - failure modes,
+  - prompts utiles.
+- No incluir informacion de fuentes externas ni de las transcripciones completas.
+
+UX / Front Design
+
+- Primer viewport sera la app funcional, no una landing.
+- Layout responsivo:
+  - Desktop: sidebar izquierda con categorias, area central tipo chat, panel derecho o inferior con prompts copiables.
+  - Mobile: tabs superiores o inferiores para Chat, Prompts, Checklist.
+- Secciones principales:
+  - Chat del curso: input para preguntar sobre metodo, proyecto, prototipo, despliegue, datos reales, tareas, errores comunes.
+  - Prompts copiables: tarjetas con boton copiar para prompts como definir idea, reducir alcance, crear primera version, convertir mock data a datos reales, crear tarea para IA y revisar proyecto estilo bootcamp.
+  - Comandos / acciones: no inventar comandos tecnicos de terminal; mostrar acciones copiables como instrucciones operativas basadas en la skill: crear repositorio, desplegar URL, crear task list, validar incremento.
+  - Checklist: revision de proyecto bootcamp-style.
+- Cada tarjeta copiable tendra boton con icono, feedback visual "Copiado", y texto completo seleccionable.
+- Diseno visual:
+  - profesional, oscuro/claro sobrio o neutro,
+  - cards con radio maximo 8px,
+  - buena densidad de informacion,
+  - sin hero marketing,
+  - sin gradientes decorativos ni elementos innecesarios.
+
+Chat Local
+
+- El chat no llamara a modelos de IA.
+- Implementar un motor local simple:
+  - normalizar pregunta,
+  - detectar palabras clave,
+  - mapear a categorias de conocimiento,
+  - devolver una respuesta ensamblada desde bloques aprobados.
+- Categorias minimas:
+  - idea
+  - prototipo
+  - mock-data
+  - datos-reales
+  - deploy
+  - project-brain
+  - tareas-ia
+  - agentes
+  - errores-comunes
+  - revision
+- Si no hay coincidencia clara, responder con una guia general del metodo:
+  1. define idea,
+  2. reduce alcance,
+  3. crea prototipo,
+  4. publica URL,
+  5. pasa a datos reales,
+  6. valida cada incremento.
+- Cada respuesta incluira:
+  - respuesta breve,
+  - siguiente paso recomendado,
+  - prompt copiable relacionado cuando aplique.
+- Mostrar aviso discreto: "Respuestas locales basadas solo en la skill vibecoder-bootcamp."
+
+Implementation Details
+
+- Usar solo HTML/CSS/JS estatico para que funcione abriendo index.html o con un servidor local simple.
+- Crear una estructura de datos local con:
+  - topics: bloques de conocimiento por categoria,
+  - prompts: plantillas copiables,
+  - checklists: listas de revision,
+  - actions: comandos/acciones operativas copiables.
+- Implementar funciones JS:
+  - searchKnowledge(query)
+  - renderChatMessage(role, content)
+  - renderPromptCards(filter)
+  - copyToClipboard(text)
+  - filterByCategory(category)
+- Guardar historial de chat en localStorage para mantener la sesion local.
+- Agregar boton para limpiar conversacion.
+- Agregar busqueda/filtro de prompts por categoria.
+- No modificar la skill existente; la app consume su contenido como fuente conceptual ya copiada a datos locales.
+
+Test Plan
+
+- Abrir la app local en desktop y mobile.
+- Verificar que el diseno no se rompa en anchos aproximados de 390px, 768px y desktop.
+- Probar preguntas:
+  - "Como empiezo mi proyecto?"
+  - "Que hago despues del prototipo?"
+  - "Como convierto mock data en datos reales?"
+  - "Como creo una tarea para Codex?"
+  - "Que errores debo evitar?"
+- Confirmar que cada respuesta se basa en la skill y ofrece un prompt o siguiente paso.
+- Confirmar que todos los botones copiar funcionan y muestran feedback.
+- Confirmar que no hay llamadas de red ni dependencia de API.
+- Confirmar que el historial persiste tras recargar y se puede limpiar.
+
+Assumptions
+
+- La primera version sera local, estatica y sin OpenAI API.
+- Las fuentes permitidas seran solo SKILL.md y bootcamp-knowledge.md.
+- Las transcripciones completas quedaran fuera de la app para mantenerla ligera y cumplir el alcance elegido.
+- Los comandos seran acciones/prompt-instrucciones copiables, no comandos tecnicos inventados que no esten en la skill.
