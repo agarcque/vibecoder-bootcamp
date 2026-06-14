@@ -86,6 +86,9 @@ Si necesitas las transcripciones completas, puedes:
 
 ## Uso rápido
 
+### 🔥 **Versión ultra-corta** → Lee `QUICKSTART.md`
+Si no tienes experiencia técnica, abre [`QUICKSTART.md`](QUICKSTART.md) para instrucciones paso-a-paso en español.
+
 ### Como skill de Claude Code:
 ```
 # En cualquier conversación de Claude Code:
@@ -95,11 +98,12 @@ Si necesitas las transcripciones completas, puedes:
 ### Como app local:
 ```bash
 cd vibecoder-chat-app
-# Opción 1: Abrir en navegador
+# Opción 1: Abrir en navegador (lo más simple)
 start index.html  # Windows
 open index.html   # macOS
-# Opción 2: Servir localmente
+# Opción 2: Servir localmente (si hay problemas de CORS)
 python -m http.server 8000
+# Luego visita: http://localhost:8000
 ```
 
 ### Para testing (si tienes Playwright):
